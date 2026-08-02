@@ -12,6 +12,19 @@ import { MOCK_PRODUCT, MOCK_PRODUCT_AR } from "@/lib/mockData";
 
 type Direction = "ltr" | "rtl";
 
+/** Loading UI injected into BuyBox — owned by the page, not the widget. */
+function PreviewLoader({ className = "" }: { className?: string }) {
+  return (
+    <span
+      className={`inline-block animate-spin rounded-full border-2 border-white/40 border-t-white ${
+        className.includes("w-full") ? "h-6 w-6" : "h-5 w-5"
+      }`}
+      role="status"
+      aria-hidden
+    />
+  );
+}
+
 export default function PreviewPage() {
   const [dir, setDir] = useState<Direction>("ltr");
   const [propsOpen, setPropsOpen] = useState(false);
@@ -79,15 +92,9 @@ export default function PreviewPage() {
           </div>
 
           {/* ── BuyBox ──────────────────────────────────────────────── */}
-          {/*
-            Pass your props here once you've defined the BuyBoxProps interface.
-            The mock product data is already imported above — spread it or
-            destructure as needed.
-
-            Example once your interface is ready:
-              <BuyBox {...product} dir={dir} />
-          */}
-          <BuyBox />
+          {/* The Loader is injected by the page so each experiment can ship
+              its own loading visuals. */}
+          <BuyBox {...product} dir={dir} Loader={PreviewLoader} />
 
         </main>
 
